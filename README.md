@@ -115,9 +115,13 @@ The application can be configured through:
 
 ## Token Storage
 
-- GitHub tokens are stored in: `~/.local/share/copilot-python-api/github_token`
-- File permissions are set to 600 (read/write for owner only)
-- Copilot tokens are kept in memory only and refreshed automatically
+GitHub tokens are stored in platform-specific directories:
+
+- **Linux/Unix**: `~/.local/share/copilot-python-api/github_token`
+- **macOS**: `~/Library/Application Support/copilot-python-api/github_token`
+- **Windows**: `%LOCALAPPDATA%\copilot-python-api\github_token`
+
+File permissions are set to 600 (read/write for owner only) and Copilot tokens are kept in memory only and refreshed automatically.
 
 ## Example Usage with curl
 

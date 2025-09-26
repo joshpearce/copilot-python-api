@@ -127,6 +127,7 @@ def debug(
     import json as json_module
     import platform
     from pathlib import Path
+    from src.storage.token_storage import TokenStorage
 
     debug_info = {
         "version": "1.0.0",
@@ -135,7 +136,7 @@ def debug(
         "settings": {
             "github_client_id": settings.github_client_id,
             "account_type": settings.account_type,
-            "app_dir": str(Path.home() / ".local" / "share" / settings.app_dir_name),
+            "app_dir": str(TokenStorage()._get_app_data_dir()),
         }
     }
 
